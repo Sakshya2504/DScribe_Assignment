@@ -1,10 +1,13 @@
 node_modules/
 dist/
 .env
-.env.*.local
-client/.ent
-client/.env.local
-server/.ent
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
 coverage/
 .DS_Store
 *.log

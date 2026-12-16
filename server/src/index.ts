@@ -27,19 +27,43 @@ app.get('/api/health', (_req, res) => {
     database: mongoose.connection.readyState === 1 ? 'connected' : 'not-connected',
   });
 });
+
 app.use('/api', paymentRouter);
-app.use((_req, res) => res.status(404).json({ error: 'NOT_FOUND', message: 'The requested resource was not found.' }));
-app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  if (res.headersSent) return;
-  res.status(400).json({ error: 'BAD_REQUEST', message: 'The request could not be processed. Please check the submitted data.' });
+app.use((_req, res) => {
+  res.status(404).json({
+    error: 'NOT_FOUND',
+    message: 'The requested resource was not found.',
+  });
 });
 
-if (process.env.MONGODB_URI) {
-  mongoose.connect(process.env.MONGODB_URI)
-    .then(() => console.log('MongoDB transaction persistence connected.'))
-    .catch(() => console.warn('MongoDB connection failed. The mock gateway will continue without database persistence.'));
-} else {
-  console.info('MONGODB_URI not set. The mock gateway will run with browser-only transaction history.');
+app.use((
+  _error: unknown,
+  _req: express.Request,
+  res: express.Response,
+  _next: express.NextFunction,
+) => {
+  if (res.headersSent) return;
+  res.status(400).json({
+    error: 'BAD_REQUEST',
+    message: 'The request could not be processed. Please check the submitted data.',
+  });
+});
+
+async function startServer(): Promise<void> {
+  if (process.env.MONGODB_URI) {
+    try {
+      await mongoose.connect(process.env.MONGODB_URI);
+      console.log('MongoDB transaction persistence connected.');
+    } catch {
+      console.warn('MongoDB connection failed. The mock gateway will continue without database persistence.');
+    }
+  } else {
+    console.info('MONGODB_URI not set. The mock gateway will use browser-only transaction history.');
+  }
+
+  app.listen(port, () => {
+    console.log(`Northstar mock gateway listening on port ${port}`);
+  });
 }
 
-app.listen(port, () => console.log(`Northstar mock gateway listening on port ${port}`));
+void startServer();

@@ -21,24 +21,24 @@ export async function persistTransactionAttempt(
 
   // The filter makes transactionId + attempt idempotent even if a client replays a request.
   const filter = {
-    transactionId: payload.transactionId,
+    transactionId: payload.transactionId!,
     status: { $ne: 'Success' },
-    'attempts.attempt': { $ne: payload.attempt },
+    'attempts.attempt': { $ne: payload.attempt! },
     $or: [
-      { attemptCount: { $lt: payload.attempt } },
+      { attemptCount: { $lt: payload.attempt! } },
       { attemptCount: { $exists: false } },
     ],
   };
   const update = {
     $set: {
-      amount: payload.amount,
-      currency: payload.currency,
+      amount: payload.amount!,
+      currency: payload.currency!,
       status: outcome.status,
       timestamp,
-      cardholderName: payload.cardholderName,
+      cardholderName: payload.cardholderName!,
       cardLast4: payload.cardNumber!.slice(-4),
-      cardType: payload.cardType,
-      attemptCount: payload.attempt,
+      cardType: payload.cardType!,
+      attemptCount: payload.attempt!,
       ...(failureReason ? { failureReason } : {}),
     },
     $push: { attempts: attemptRecord },

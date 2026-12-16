@@ -14,7 +14,7 @@ function createAbortError(): DOMException {
   return new DOMException('The payment request was cancelled.', 'AbortError');
 }
 
-function simulateInBrowser(payload: PaymentPayload, signal: AbortSignal): Promise<GatewayOutcome> {
+function simulateInBrowser(_payload: PaymentPayload, signal: AbortSignal): Promise<GatewayOutcome> {
   return new Promise((resolve, reject) => {
     if (signal.aborted) {
       reject(createAbortError());

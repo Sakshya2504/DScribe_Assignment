@@ -17,7 +17,7 @@ export default function CardPreview({ name, number, expiry, cardType }: Props) {
         </div>
         <div className="card-glow" />
       </div>
-      <div className="preview-note"><ShieldCheck size={14} /> Demo mode · No real card details are transmitted</div>
+      <div className="preview-note"><ShieldCheck size={14} /> Demo mode · Use test card data only</div>
     </section>
   );
 }

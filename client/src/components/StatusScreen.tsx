@@ -33,8 +33,10 @@ export default function StatusScreen({
         <h2>Confirming your payment</h2>
         <p>We're connecting to the payment network. This usually takes a moment.</p>
         <div className="processing-steps">
-          <span className="step-done"><Check size={13} /> Details validated</span><i />
-          <span className="step-active"><span className="mini-spinner" /> Authorising payment</span><i />
+          <span className="step-done"><Check size={13} /> Details validated</span>
+          <i />
+          <span className="step-active"><span className="mini-spinner" /> Authorising payment</span>
+          <i />
           <span>Final confirmation</span>
         </div>
         <div className="processing-caption"><ShieldCheck size={14} /> Please don't close or refresh this window.</div>
@@ -66,41 +68,62 @@ export default function StatusScreen({
       {transaction && (
         <div className="receipt-card">
           <div className="receipt-top">
-            <span>TRANSACTION RECEIPT</span>
+            <span className="receipt-label">TRANSACTION RECEIPT</span>
             <span className={`receipt-status ${success ? 'paid' : 'not-paid'}`}>
-              {success ? 'PAID' : timeout ? 'UNKNOWN' : 'NOT PAID'}
+              {success ? 'PAID' : timeout ? 'STATUS UNKNOWN' : 'NOT PAID'}
             </span>
           </div>
           <div className="receipt-amount">{formatMoney(transaction.amount, transaction.currency)}</div>
           <div className="receipt-grid">
-            <div><small>TRANSACTION ID</small><strong>{transaction.transactionId}</strong></div>
-            <div><small>PAYMENT METHOD</small><strong>{transaction.cardType} ···· {transaction.cardLast4}</strong></div>
-            <div><small>DATE & TIME</small><strong>{new Date(transaction.timestamp).toLocaleString()}</strong></div>
-            <div><small>ATTEMPT</small><strong>{transaction.attemptCount} of 3</strong></div>
+            <div>
+              <small>TRANSACTION ID</small>
+              <strong>{transaction.transactionId}</strong>
+            </div>
+            <div>
+              <small>PAYMENT METHOD</small>
+              <strong>{transaction.cardType} ending in {transaction.cardLast4}</strong>
+            </div>
+            <div>
+              <small>DATE AND TIME</small>
+              <strong>{new Date(transaction.timestamp).toLocaleString()}</strong>
+            </div>
+            <div>
+              <small>ATTEMPT</small>
+              <strong>{transaction.attemptCount} of 3</strong>
+            </div>
           </div>
         </div>
       )}
 
       {!success && (
         <div className="attempt-note">
-          <AlertCircle size={15} /> Attempt {attempt} of 3
-          {retriesExhausted ? ' · Retry limit reached' : retryDisabled ? ' · Open the current payment to retry' : ' · You can try again'}
+          <AlertCircle size={15} />
+          <span>
+            Attempt {attempt} of 3
+            {retriesExhausted ? ' · Retry limit reached' : retryDisabled ? ' · Open the current payment to retry' : ' · You can try again'}
+          </span>
         </div>
       )}
 
       <div className="result-actions">
         {success ? (
-          <button className="pay-button" onClick={onNewPayment}>Make another payment <ArrowLeft size={16} /></button>
+          <button className="pay-button" type="button" onClick={onNewPayment}>
+            Make another payment <ArrowLeft size={16} />
+          </button>
         ) : (
           <>
-            <button className="pay-button" onClick={onRetry} disabled={retryDisabled}>
+            <button className="pay-button" type="button" onClick={onRetry} disabled={retryDisabled}>
               <RefreshCw size={16} /> {retryDisabled ? 'Retry unavailable' : 'Try again'}
             </button>
-            <button className="secondary-button" onClick={onBack}>Back to payment form</button>
+            <button className="secondary-button" type="button" onClick={onBack}>Back to payment form</button>
           </>
         )}
       </div>
-      {success && <p className="result-footnote"><ShieldCheck size={14} /> This is a simulated transaction. No money was moved.</p>}
+      {success && (
+        <p className="result-footnote">
+          <ShieldCheck size={14} /> This is a simulated transaction. No money was moved.
+        </p>
+      )}
     </section>
   );
 }

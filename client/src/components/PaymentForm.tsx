@@ -3,7 +3,7 @@ import {
   ArrowRight,
   CalendarDays,
   CreditCard,
-  IndianRupee,
+  CircleDollarSign,
   LockKeyhole,
   ShieldCheck,
   UserRound,
@@ -191,7 +191,7 @@ export default function PaymentForm({ disabled, onSubmit, onValuesChange }: Prop
           <label htmlFor="amount">Payment amount</label>
           <div className="amount-shell">
             <div className="currency-select">
-              <IndianRupee size={16} />
+              <CircleDollarSign size={16} />
               <select aria-label="Currency" value={values.currency} onChange={(event) => update('currency', event.target.value as Currency)}>
                 <option value="INR">INR</option>
                 <option value="USD">USD</option>
